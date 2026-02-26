@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>باغ شاطر — سفره‌خانه سنتی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Light.woff2') format('woff2');
+  font-weight: 300;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+
+:root {
+  --ink: #0e0e0b;
+  --bark: #1c1409;
+  --moss: #1e2e12;
+  --fern: #2e4a18;
+  --sage: #4e7230;
+  --leaf: #7aaa48;
+  --gold: #b8922a;
+  --gold-l: #d4ae5a;
+  --gold-xl: #eed990;
+  --sand: #f0e8d0;
+  --parch: #faf6ec;
+  --white: #fdfcf8;
+  --r: rgba;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--ink);
+  color: var(--sand);
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+/* ─── CURSOR ─── */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(184,146,42,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.3s ease;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+nav.solid {
+  padding: 1.2rem 4rem;
+  background: rgba(14,14,11,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(184,146,42,0.15);
+}
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  color: var(--gold-l);
+  letter-spacing: 4px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(240,232,208,0.6);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; right: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--gold-l); }
+.nav-links a:hover::after { width: 100%; }
+.nav-reserve {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-l);
+  padding: 0.55rem 1.5rem;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+.nav-reserve:hover {
+  background: var(--gold);
+  color: var(--bark);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Layered background */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg-base {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 100% at 50% 0%, #1a2a0a 0%, var(--bark) 50%, var(--ink) 100%);
+}
+/* Noise texture overlay */
+.hero-bg-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+/* Radial light from top */
+.hero-bg-light {
+  position: absolute;
+  width: 120vw;
+  height: 120vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,114,48,0.18) 0%, transparent 65%);
+  top: -40vw;
+  left: 50%;
+  transform: translateX(-50%);
+}
+/* Botanical silhouette shapes */
+.hero-leaf {
+  position: absolute;
+  opacity: 0.06;
+  font-size: 30vw;
+  line-height: 1;
+  user-select: none;
+  filter: blur(2px);
+}
+.hero-leaf-l {
+  right: -8vw;
+  top: -5vh;
+  transform: rotate(25deg);
+  font-size: 50vw;
+}
+.hero-leaf-r {
+  left: -6vw;
+  bottom: 0vh;
+  transform: rotate(-15deg) scaleX(-1);
+  font-size: 40vw;
+}
+
+/* Gold line decoration */
+.hero-line {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+  top: 0;
+  height: 40vh;
+  opacity: 0.3;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 2rem;
+  max-width: 1000px;
+}
+
+.hero-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: riseIn 1.2s 0.3s cubic-bezier(0.16,1,0.3,1) forwards;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.hero-eyebrow::before,.hero-eyebrow::after {
+  content: '';
+  width: 40px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.hero-eyebrow::before { transform: scaleX(-1); }
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(5rem, 12vw, 10rem);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  color: var(--sand);
+  opacity: 0;
+  animation: riseIn 1.4s 0.5s cubic-bezier(0.16,1,0.3,1) forwards;
+  white-space: nowrap;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-xl);
+  font-weight: 300;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2.5rem 0;
+  opacity: 0;
+  animation: riseIn 1.2s 0.7s ease forwards;
+}
+.hero-divider::before,.hero-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184,146,42,0.5));
+}
+.hero-divider::after { transform: scaleX(-1); }
+.hero-divider-gem {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.hero-subtitle {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  font-weight: 300;
+  color: rgba(240,232,208,0.55);
+  letter-spacing: 3px;
+  opacity: 0;
+  animation: riseIn 1.2s 0.9s ease forwards;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 3.5rem;
+  opacity: 0;
+  animation: riseIn 1.2s 1.1s ease forwards;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--bark);
+  padding: 1rem 3rem;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-xl);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.btn-gold:hover::before { transform: translateX(0); }
+.btn-gold span { position: relative; z-index: 1; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--sand);
+  padding: 1rem 3rem;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+  border: 1px solid rgba(240,232,208,0.25);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s;
+}
+.btn-ghost:hover {
+  border-color: rgba(240,232,208,0.6);
+  color: var(--white);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: riseIn 1s 1.5s ease forwards;
+  cursor: pointer;
+}
+.scroll-indicator-label {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: rgba(240,232,208,0.35);
+  text-transform: uppercase;
+  font-family: 'Cinzel', serif;
+}
+.scroll-mouse {
+  width: 22px; height: 34px;
+  border: 1px solid rgba(184,146,42,0.4);
+  border-radius: 11px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+.scroll-wheel {
+  width: 3px; height: 6px;
+  background: var(--gold);
+  border-radius: 2px;
+  animation: scrollWheel 2s ease-in-out infinite;
+}
+@keyframes scrollWheel {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap {
+  background: var(--gold);
+  overflow: hidden;
+  padding: 0.75rem 0;
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  animation: marquee 30s linear infinite;
+  white-space: nowrap;
+}
+.marquee-item {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: var(--bark);
+  text-transform: uppercase;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.marquee-dot {
+  width: 4px; height: 4px;
+  background: rgba(28,20,9,0.4);
+  border-radius: 50%;
+  display: inline-block;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── SECTION BASE ─── */
+section { padding: 8rem 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.section-label::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--gold-l);
+}
+
+/* ─── ABOUT ─── */
+.about { background: var(--bark); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+  height: 560px;
+}
+.about-card {
+  position: absolute;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+.about-card-main {
+  width: 72%;
+  height: 430px;
+  top: 0; left: 0;
+  background: linear-gradient(145deg, var(--moss) 0%, var(--fern) 100%);
+  box-shadow: 40px 40px 0 -10px var(--moss), 40px 40px 0 -9px rgba(184,146,42,0.3);
+}
+.about-card-main::after {
+  content: '🌿';
+  font-size: 8rem;
+  position: absolute;
+  opacity: 0.12;
+  bottom: -1rem;
+  left: -1rem;
+}
+.about-card-accent {
+  width: 55%;
+  height: 220px;
+  bottom: 0; right: 0;
+  background: linear-gradient(145deg, #2a1a08, #3d2510);
+  border: 2px solid rgba(184,146,42,0.3);
+  font-size: 3rem;
+}
+.about-year {
+  position: absolute;
+  top: 50%;
+  right: -2rem;
+  transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 7rem;
+  font-weight: 300;
+  color: rgba(184,146,42,0.08);
+  line-height: 1;
+  letter-spacing: -4px;
+}
+
+.about-text .section-title { color: var(--sand); margin-bottom: 1.5rem; }
+.about-desc {
+  font-size: 1rem;
+  font-weight: 300;
+  color: rgba(240,232,208,0.6);
+  line-height: 1.9;
+  margin-bottom: 2.5rem;
+}
+.about-stats {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(184,146,42,0.15);
+}
+.stat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--gold-l);
+  line-height: 1;
+}
+.stat-l {
+  font-size: 0.75rem;
+  color: rgba(240,232,208,0.4);
+  margin-top: 0.25rem;
+  letter-spacing: 1px;
+}
+
+/* ─── MENU SECTION ─── */
+.menu-sec { background: var(--ink); }
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+}
+.menu-header .section-title { color: var(--sand); }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(184,146,42,0.1);
+  border: 1px solid rgba(184,146,42,0.1);
+}
+.menu-tile {
+  background: var(--ink);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: background 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.menu-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--fern), var(--moss));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.menu-tile:hover::before { opacity: 1; }
+.menu-tile-icon {
+  font-size: 2rem;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+.menu-tile:hover .menu-tile-icon { transform: scale(1.2); }
+.menu-tile-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--sand);
+  position: relative;
+  z-index: 1;
+}
+.menu-tile-sub {
+  font-size: 0.78rem;
+  color: rgba(240,232,208,0.4);
+  font-weight: 300;
+  position: relative;
+  z-index: 1;
+}
+.menu-tile-arrow {
+  font-size: 0.75rem;
+  color: var(--gold);
+  opacity: 0;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+}
+.menu-tile:hover .menu-tile-arrow { opacity: 1; }
+
+/* Featured tile */
+.menu-tile-featured {
+  grid-column: span 2;
+  background: linear-gradient(145deg, var(--moss), var(--fern));
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.5rem 3rem;
+}
+.menu-tile-featured::before { display: none; }
+.menu-tile-featured .menu-tile-icon { font-size: 3rem; }
+.menu-tile-featured .menu-tile-name { font-size: 1.3rem; }
+.menu-tile-featured .menu-tile-sub { color: rgba(240,232,208,0.6); }
+
+/* ─── ROOMS ─── */
+.rooms-sec { background: var(--bark); overflow: hidden; }
+.rooms-intro {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+.rooms-intro .section-label { justify-content: center; }
+.rooms-intro .section-title { color: var(--sand); }
+.rooms-intro .section-label::before { display: none; }
+.rooms-intro .section-label::after {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.rooms-scroll {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(184,146,42,0.1);
+}
+.room-card {
+  background: var(--bark);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.room-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8rem;
+  transition: transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.room-card:hover .room-bg { transform: scale(1.08); }
+.room-bg-1 { background: linear-gradient(160deg, #1a3010 0%, #0e1a08 100%); }
+.room-bg-2 { background: linear-gradient(160deg, #2a1608 0%, #160c04 100%); }
+.room-bg-3 { background: linear-gradient(160deg, #101a2a 0%, #08101a 100%); }
+
+.room-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+}
+.room-body {
+  position: relative;
+  z-index: 10;
+  padding: 2rem;
+  transform: translateY(1rem);
+  transition: transform 0.4s ease;
+}
+.room-card:hover .room-body { transform: translateY(0); }
+.room-type {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.room-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--sand);
+  margin-bottom: 0.5rem;
+}
+.room-price {
+  font-size: 0.9rem;
+  color: var(--gold-l);
+  font-weight: 300;
+}
+.room-desc {
+  font-size: 0.8rem;
+  color: rgba(240,232,208,0.5);
+  font-weight: 300;
+  line-height: 1.6;
+  margin-top: 0.5rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.room-card:hover .room-desc { max-height: 60px; }
+.room-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-family: 'Cinzel', serif;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.3s 0.1s;
+}
+.room-card:hover .room-cta { opacity: 1; transform: translateY(0); }
+
+/* ─── EXPERIENCE ─── */
+.exp-sec { background: var(--moss); }
+.exp-grid {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr 2px 1fr;
+  gap: 0;
+  align-items: start;
+}
+.exp-divider { background: rgba(184,146,42,0.2); height: 100%; }
+.exp-item { padding: 3rem 3.5rem; }
+.exp-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  font-weight: 300;
+  color: rgba(184,146,42,0.2);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.exp-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--sand);
+  margin-bottom: 0.75rem;
+}
+.exp-text {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: rgba(240,232,208,0.55);
+  line-height: 1.8;
+}
+
+/* ─── GALLERY ─── */
+.gallery-sec { background: var(--ink); padding: 0; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 300px 300px;
+  gap: 2px;
+}
+.gallery-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+.gallery-cell-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.gallery-cell:hover .gallery-cell-inner { transform: scale(1.06); }
+.gallery-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(14,14,11,0.4);
+  transition: opacity 0.3s;
+}
+.gallery-cell:hover::after { opacity: 0; }
+.gc-1 { grid-row: 1/3; background: linear-gradient(145deg, #1a2a0a, #0d1a06); }
+.gc-2 { background: linear-gradient(145deg, #2a1a08, #1a0e04); }
+.gc-3 { background: linear-gradient(145deg, #0a1a2a, #050e1a); }
+.gc-4 { background: linear-gradient(145deg, #2a200a, #1a1404); }
+.gc-5 { background: linear-gradient(145deg, #1a0a0a, #0e0606); }
+
+/* ─── RESERVATION ─── */
+.res-sec { background: var(--bark); }
+.res-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+.res-text .section-title { color: var(--sand); }
+.res-text .about-desc { margin-bottom: 2rem; }
+
+.res-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 3rem;
+  border-top: 1px solid rgba(184,146,42,0.15);
+}
+.res-feature {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(184,146,42,0.08);
+}
+.res-feature-icon {
+  width: 38px; height: 38px;
+  background: rgba(184,146,42,0.1);
+  border: 1px solid rgba(184,146,42,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.res-feature-text strong { display: block; font-size: 0.875rem; color: var(--sand); margin-bottom: 0.1rem; }
+.res-feature-text span { font-size: 0.78rem; color: rgba(240,232,208,0.4); font-weight: 300; }
+
+/* FORM */
+.res-form {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(184,146,42,0.15);
+  padding: 3rem;
+}
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--sand);
+  margin-bottom: 0.25rem;
+}
+.form-sub {
+  font-size: 0.8rem;
+  color: rgba(240,232,208,0.35);
+  margin-bottom: 2rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1rem; }
+.form-label {
+  display: block;
+  font-size: 0.7rem;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  color: rgba(184,146,42,0.7);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.form-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(184,146,42,0.15);
+  border-bottom-color: rgba(184,146,42,0.4);
+  color: var(--sand);
+  padding: 0.85rem 1rem;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  direction: rtl;
+  transition: all 0.3s;
+  outline: none;
+  -webkit-appearance: none;
+}
+.form-input:focus {
+  border-color: var(--gold);
+  background: rgba(184,146,42,0.05);
+}
+.form-input::placeholder { color: rgba(240,232,208,0.2); }
+.form-input option { background: var(--bark); }
+
+.form-submit {
+  width: 100%;
+  background: var(--gold);
+  color: var(--bark);
+  padding: 1.1rem;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: none;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.form-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-xl);
+  transform: translateX(-100%);
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.form-submit:hover::after { transform: translateX(0); }
+.form-submit span { position: relative; z-index: 1; }
+
+/* ─── CONTACT ─── */
+.contact-sec {
+  background: var(--ink);
+  padding: 5rem 0;
+  text-align: center;
+  border-top: 1px solid rgba(184,146,42,0.1);
+}
+.contact-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  letter-spacing: 8px;
+  color: var(--gold-l);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.contact-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: rgba(240,232,208,0.3);
+  margin-bottom: 2.5rem;
+}
+.contact-links {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.8rem;
+  border: 1px solid rgba(184,146,42,0.25);
+  color: rgba(240,232,208,0.6);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+.contact-link:hover {
+  border-color: var(--gold);
+  color: var(--gold-l);
+  background: rgba(184,146,42,0.05);
+}
+.contact-link.primary {
+  background: var(--gold);
+  color: var(--bark);
+  border-color: var(--gold);
+  font-weight: 700;
+}
+.contact-link.primary:hover { background: var(--gold-xl); border-color: var(--gold-xl); color: var(--bark); }
+
+footer {
+  border-top: 1px solid rgba(184,146,42,0.08);
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.7rem;
+  color: rgba(240,232,208,0.2);
+  letter-spacing: 2px;
+  font-family: 'Cinzel', serif;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--fern);
+  color: var(--sand);
+  padding: 1rem 2.5rem;
+  font-size: 0.875rem;
+  letter-spacing: 1px;
+  z-index: 9999;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  border-bottom: 2px solid var(--gold);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ─── REVEAL ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 1.5rem 2rem; }
+  nav.solid { padding: 1rem 2rem; }
+  .nav-links, .nav-reserve { display: none; }
+  .container { padding: 0 2rem; }
+  .about-grid, .res-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-visual { height: 300px; }
+  .menu-grid { grid-template-columns: repeat(2,1fr); }
+  .menu-tile-featured { grid-column: span 2; }
+  .rooms-scroll { grid-template-columns: 1fr; }
+  .room-card { height: 320px; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .exp-divider { display: none; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
+  .gc-1 { grid-row: auto; grid-column: 1/-1; }
+  .hero-title { white-space: normal; letter-spacing: -1px; }
+  section { padding: 5rem 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Bagh Shatir</a>
+  <ul class="nav-links">
+    <li><a href="#about">داستان ما</a></li>
+    <li><a href="#menu">منو</a></li>
+    <li><a href="#rooms">اقامت</a></li>
+    <li><a href="#gallery">گالری</a></li>
+  </ul>
+  <a href="#reservation" class="nav-reserve">رزرو میز</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-base"></div>
+    <div class="hero-bg-noise"></div>
+    <div class="hero-bg-light"></div>
+    <div class="hero-leaf hero-leaf-l">🌿</div>
+    <div class="hero-leaf hero-leaf-r">🌿</div>
+  </div>
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">سفره‌خانه سنتی</div>
+    <h1 class="hero-title">باغِ <em>شاطر</em></h1>
+    <div class="hero-divider"><div class="hero-divider-gem"></div></div>
+    <p class="hero-subtitle">غذا · طبیعت · اقامت · آرامش</p>
+    <div class="hero-cta">
+      <a href="#reservation" class="btn-gold"><span>رزرو اقامت</span></a>
+      <a href="#menu" class="btn-ghost">منو رستوران</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span class="scroll-indicator-label">کشف کنید</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-card about-card-main"><span style="font-size:5rem; z-index:1; position:relative;">🌳</span></div>
+        <div class="about-card about-card-accent"><span>🍽️</span></div>
+        <div class="about-year">١٤</div>
+      </div>
+      <div class="about-text">
+        <div class="section-label reveal">داستان ما</div>
+        <h2 class="section-title reveal reveal-delay-1">جایی که <em>خاطره</em><br>شکل می‌گیرد</h2>
+        <p class="about-desc reveal reveal-delay-2">
+          باغ شاطر فراتر از یک رستوران است. فضایی است که در آن اصالت ایرانی با دل طبیعت درهم می‌آمیزد. هر میز داستانی دارد، هر غذا خاطره‌ای می‌سازد.
+        </p>
+        <div class="about-stats reveal reveal-delay-3">
+          <div class="stat"><div class="stat-n">۵۰+</div><div class="stat-l">آیتم منو</div></div>
+          <div class="stat"><div class="stat-n">۱۲</div><div class="stat-l">اتاق اقامت</div></div>
+          <div class="stat"><div class="stat-n">۱۰۰+</div><div class="stat-l">ظرفیت میهمان</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="container">
+    <div class="menu-header">
+      <div>
+        <div class="section-label reveal">منوی ما</div>
+        <h2 class="section-title reveal reveal-delay-1" style="color:var(--sand)">تنوعِ <em>طعم</em></h2>
+      </div>
+      <a href="/menu/demo" class="btn-ghost reveal" style="margin-bottom:0.5rem;">مشاهده منو کامل ←</a>
+    </div>
+    <div class="menu-grid reveal">
+      <div class="menu-tile menu-tile-featured">
+        <div class="menu-tile-icon">🍲</div>
+        <div>
+          <div class="menu-tile-name">غذاهای ایرانی</div>
+          <div class="menu-tile-sub">قورمه‌سبزی · آبگوشت · کباب · فسنجان</div>
+        </div>
+      </div>
+      <div class="menu-tile">
+        <div class="menu-tile-icon">🍔</div>
+        <div class="menu-tile-name">فست فود</div>
+        <div class="menu-tile-sub">برگر · پیتزا · ساندویچ</div>
+        <div class="menu-tile-arrow">← مشاهده</div>
+      </div>
+      <div class="menu-tile">
+        <div class="menu-tile-icon">🍰</div>
+        <div class="menu-tile-name">دسر و شیرینی</div>
+        <div class="menu-tile-sub">بستنی · کیک · زولبیا</div>
+        <div class="menu-tile-arrow">← مشاهده</div>
+      </div>
+      <div class="menu-tile">
+        <div class="menu-tile-icon">☕</div>
+        <div class="menu-tile-name">نوشیدنی گرم</div>
+        <div class="menu-tile-sub">چای · قهوه · دمنوش</div>
+        <div class="menu-tile-arrow">← مشاهده</div>
+      </div>
+      <div class="menu-tile">
+        <div class="menu-tile-icon">🥤</div>
+        <div class="menu-tile-name">نوشیدنی سرد</div>
+        <div class="menu-tile-sub">آبمیوه · موهیتو · دوغ</div>
+        <div class="menu-tile-arrow">← مشاهده</div>
+      </div>
+      <div class="menu-tile">
+        <div class="menu-tile-icon">💨</div>
+        <div class="menu-tile-name">قلیان</div>
+        <div class="menu-tile-sub">۲۰+ طعم · سرویس کامل</div>
+        <div class="menu-tile-arrow">← مشاهده</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms-sec" id="rooms">
+  <div class="container">
+    <div class="rooms-intro">
+      <div class="section-label reveal">اقامت در باغ</div>
+      <h2 class="section-title reveal reveal-delay-1">شب‌هایِ <em>فراموش‌نشدنی</em></h2>
+    </div>
+  </div>
+  <div class="rooms-scroll reveal">
+    <div class="room-card">
+      <div class="room-bg room-bg-1">🌿</div>
+      <div class="room-overlay"></div>
+      <div class="room-body">
+        <div class="room-type">Standard</div>
+        <div class="room-name">اتاق باغ</div>
+        <div class="room-price">از ۲٬۵۰۰٬۰۰۰ تومان / شب</div>
+        <div class="room-desc">پنجره رو به باغ سرسبز، سکوت طبیعت، تخت راحت</div>
+        <div class="room-cta">رزرو کنید ←</div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-bg room-bg-2">🪵</div>
+      <div class="room-overlay"></div>
+      <div class="room-body">
+        <div class="room-type">Premium</div>
+        <div class="room-name">کلبه چوبی</div>
+        <div class="room-price">از ۳٬۵۰۰٬۰۰۰ تومان / شب</div>
+        <div class="room-desc">شومینه، تخت چوبی، دکوراسیون اصیل روستایی</div>
+        <div class="room-cta">رزرو کنید ←</div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-bg room-bg-3">⭐</div>
+      <div class="room-overlay"></div>
+      <div class="room-body">
+        <div class="room-type">VIP Suite</div>
+        <div class="room-name">سوئیت ویژه</div>
+        <div class="room-price">از ۶٬۰۰۰٬۰۰۰ تومان / شب</div>
+        <div class="room-desc">جکوزی، تراس اختصاصی، خدمات VIP ۲۴ ساعته</div>
+        <div class="room-cta">رزرو کنید ←</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-sec">
+  <div class="container">
+    <div class="exp-grid reveal">
+      <div class="exp-item">
+        <div class="exp-num">۰۱</div>
+        <div class="exp-title">اصالت ایرانی</div>
+        <div class="exp-text">هر غذا با دستور پخت سنتی و مواد تازه محلی آماده می‌شود. طعمی که خاطره می‌سازد.</div>
+      </div>
+      <div class="exp-divider"></div>
+      <div class="exp-item">
+        <div class="exp-num">۰۲</div>
+        <div class="exp-title">دل طبیعت</div>
+        <div class="exp-text">در میان باغ سرسبز، با مناظر طبیعی بکر و هوای تازه. فضایی که ذهن را آرام می‌کند.</div>
+      </div>
+      <div class="exp-divider"></div>
+      <div class="exp-item">
+        <div class="exp-num">۰۳</div>
+        <div class="exp-title">تجربه کامل</div>
+        <div class="exp-text">از صبحانه تا شام، از قلیان تا اقامت — همه چیز در یک مکان، با بالاترین کیفیت.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-sec" id="gallery">
+  <div class="gallery-grid">
+    <div class="gallery-cell gc-1"><div class="gallery-cell-inner">🌳</div></div>
+    <div class="gallery-cell gc-2"><div class="gallery-cell-inner">🍽️</div></div>
+    <div class="gallery-cell gc-3"><div class="gallery-cell-inner">🌙</div></div>
+    <div class="gallery-cell gc-4"><div class="gallery-cell-inner">🪵</div></div>
+    <div class="gallery-cell gc-5"><div class="gallery-cell-inner">🌿</div></div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="res-sec" id="reservation">
+  <div class="container">
+    <div class="res-grid">
+      <div class="res-text">
+        <div class="section-label reveal">رزرو اقامت</div>
+        <h2 class="section-title reveal reveal-delay-1">جایتان را<br><em>ذخیره کنید</em></h2>
+        <p class="about-desc reveal reveal-delay-2">فرم رزرو را تکمیل کنید. تیم ما ظرف چند ساعت با شما تماس می‌گیرد و جزئیات اقامت را نهایی می‌کند.</p>
+        <div class="res-features reveal reveal-delay-3">
+          <div class="res-feature">
+            <div class="res-feature-icon">📞</div>
+            <div class="res-feature-text"><strong>تأیید تلفنی</strong><span>تیم ما ظرف ۳ ساعت تماس می‌گیرد</span></div>
+          </div>
+          <div class="res-feature">
+            <div class="res-feature-icon">📅</div>
+            <div class="res-feature-text"><strong>چک‌این از ساعت ۱۴</strong><span>چک‌اوت تا ساعت ۱۲ ظهر</span></div>
+          </div>
+          <div class="res-feature">
+            <div class="res-feature-icon">🚗</div>
+            <div class="res-feature-text"><strong>پارکینگ رایگان</strong><span>ظرفیت ۵۰ خودرو</span></div>
+          </div>
+          <div class="res-feature">
+            <div class="res-feature-icon">🍳</div>
+            <div class="res-feature-text"><strong>صبحانه شامل</strong><span>صبحانه ایرانی کامل</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-form reveal reveal-delay-2">
+        <div class="form-title">رزرو اتاق</div>
+        <div class="form-sub">اطلاعات خود را وارد کنید</div>
+        <form id="resForm" onsubmit="submitRes(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">نام کامل</label>
+              <input class="form-input" type="text" placeholder="علی احمدی" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">موبایل</label>
+              <input class="form-input" type="tel" placeholder="۰۹۱۲..." dir="ltr" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">تاریخ ورود</label>
+              <input class="form-input" type="date" id="ci" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">تاریخ خروج</label>
+              <input class="form-input" type="date" id="co" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">نوع اتاق</label>
+              <select class="form-input">
+                <option value="">انتخاب کنید</option>
+                <option>اتاق باغ</option>
+                <option>کلبه چوبی</option>
+                <option>سوئیت VIP</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">تعداد نفر</label>
+              <select class="form-input">
+                <option>۱ نفر</option>
+                <option selected>۲ نفر</option>
+                <option>۳ نفر</option>
+                <option>۴ نفر</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">درخواست ویژه</label>
+            <input class="form-input" type="text" placeholder="مثلاً: جشن تولد، آلرژی غذایی ...">
+          </div>
+          <button type="submit" class="form-submit"><span>ثبت درخواست رزرو</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-sec">
+  <div class="contact-logo">Bagh Shatir</div>
+  <div class="contact-tagline">طعم اصیل در دل طبیعت</div>
+  <div class="contact-links">
+    <a href="tel:+98XXXXXXXXXX" class="contact-link primary">📞 تماس با ما</a>
+    <a href="https://instagram.com/" class="contact-link" target="_blank">📷 اینستاگرام</a>
+    <a href="https://t.me/" class="contact-link" target="_blank">✈️ تلگرام</a>
+    <a href="#" class="contact-link">📍 نقشه و آدرس</a>
+  </div>
+</div>
+
+<footer>© ۱۴۰۴ &nbsp;·&nbsp; BAGH SHATIR &nbsp;·&nbsp; ALL RIGHTS RESERVED</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Cursor
+const cur = document.getElementById('cur');
+const ring = document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=(rx-18)+'px'; ring.style.top=(ry-18)+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.menu-tile,.room-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='scale(1.8)';ring.style.borderColor='rgba(184,146,42,0.8)';});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='scale(1)';ring.style.borderColor='rgba(184,146,42,0.5)';});
+});
+
+// Nav
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{ nav.classList.toggle('solid', window.scrollY>60); });
+
+// Marquee
+const items = ['غذاهای ایرانی','فست فود','نوشیدنی','دسر و شیرینی','قلیان','اقامت در باغ','مناظر طبیعی','سفره‌خانه سنتی'];
+const track = document.getElementById('marquee');
+let html = '';
+for(let i=0;i<4;i++){
+  items.forEach(t=>{
+    html+=`<span class="marquee-item">${t}<span class="marquee-dot"></span></span>`;
+  });
+}
+track.innerHTML=html;
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+reveals.forEach(r=>obs.observe(r));
+
+// Date
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('ci').min=today;
+document.getElementById('co').min=today;
+document.getElementById('ci').addEventListener('change',e=>{document.getElementById('co').min=e.target.value;});
+
+// Form
+function submitRes(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.disabled=true;
+  btn.querySelector('span').textContent='در حال ثبت ...';
+  setTimeout(()=>{
+    showToast('✅ رزرو شما ثبت شد. بزودی تماس می‌گیریم.');
+    e.target.reset();
+    btn.disabled=false;
+    btn.querySelector('span').textContent='ثبت درخواست رزرو';
+  },1800);
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+</script>
+</body>
+</html>
